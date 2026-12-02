@@ -26,7 +26,7 @@ test('First Test', async ({browser})=>
     //Recently waitForLoadState('networkidle') is also flaky. so use waitFor()
     // await page.waitForLoadState('networkidle');
 
-    await page.locator('.inventory_list a').first().waitFor()
+    await page.locator('.inventory_list a').first().waitFor();
 
     const listValues = await page.locator('.inventory_list a').allTextContents();
     console.log(listValues);
