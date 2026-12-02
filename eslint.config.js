@@ -17,7 +17,7 @@ module.exports = [
   {
   files: ['tests/**/*.js'],
   languageOptions: { globals: { ...globals.browser } },
-},
+  },
   {
     ...playwright.configs['flat/recommended'],
     files: ['tests/**/*.js'],
@@ -33,6 +33,19 @@ module.exports = [
       'playwright/no-focused-test': 'error',
       'playwright/no-skipped-test': 'error',
       'playwright/missing-playwright-await': 'error',
+      'no-restricted-syntax': ['error', {
+         selector: "ExpressionStatement > AwaitExpression > CallExpression[callee.property.name=/^(isVisible|isChecked|isEnabled|isHidden|isDisabled)$/]",
+        message: 'Do not call isVisible/isChecked as a bare statement. Use await expect(locator).toBeVisible() or similar.',
+        }],
+
+    },
+   
+  },
+  {
+    // Strict rules for new tests only. Legacy tests are left alone for now.
+    files: ['tests/new/**/*.js'],
+    rules: {
+      'playwright/no-raw-locators': 'error',
     },
   },
 ];

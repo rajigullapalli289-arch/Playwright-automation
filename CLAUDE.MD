@@ -27,3 +27,11 @@ Playwright Test (JavaScript, CommonJS), Cucumber, Page Object Model. Tests run a
 ## Done means
 - `npm run lint` passes.
 - The changed test passes 5 times in a row: `npx playwright test <file> --repeat-each=5`.
+
+## Commits and attribution
+- Any commit where AI wrote or changed code ends with a trailer line:
+  `Co-Authored-By: <tool name> <noreply@...>` (for example `Co-Authored-By: Claude <noreply@anthropic.com>`).
+- Claude Code adds this line automatically. For Copilot, Gemini, or chat-based help, add it by hand.
+- The commit message states the root cause for any test repair.
+- Tick the "AI-assisted" box in the PR template.
+- Find AI-assisted commits later with: `git log --grep="Co-Authored-By"`

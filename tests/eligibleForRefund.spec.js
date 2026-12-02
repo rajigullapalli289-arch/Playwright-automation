@@ -14,6 +14,18 @@ async function loginAndGoToBooking(page,emailid,passwrd)
   await expect(elementVisible).toBeVisible();
 };
 
+  async function bookFirstAvailableEvent(page) {
+  await page.locator("[href='/events']").first().click();
+
+  // Skip sold-out cards: the first event on the page is not always bookable
+  const bookableEvent = page
+    .locator('[data-testid="event-card"]')
+    .filter({ hasNot: page.getByText('SOLD OUT') })
+    .first();
+
+  await bookableEvent.locator('[data-testid="book-now-btn"]').click();
+}
+
 test("@regression Single ticket booking is eligible for refund", async ({ browser }) => {
 
 const context =  await browser.newContext();
@@ -27,8 +39,8 @@ await loginAndGoToBooking(page, creds.email, creds.eventhubPassword);
 // - Navigate to /events
 await page.locator("[href='/events']").first().click();
 
-// - Click Book Now on the very first event card (locate data-testid="event-card" → first → data-testid="book-now-btn")
-await page.locator('[data-testid="event-card"]').first().locator('[data-testid="book-now-btn"]').click();
+// - Click Book Now on the very first event card ...
+await bookFirstAvailableEvent(page);
 
 // - Fill Full Name, Email (your email), Phone
 await page.getByLabel('Full Name').fill('test event');
@@ -111,9 +123,9 @@ await loginAndGoToBooking(page, creds.email, creds.eventhubPassword);
 await page.locator("[href='/events']").first().click();
 
 // - Click Book Now on the very first event card (locate data-testid="event-card" → first → data-testid="book-now-btn")
-await page.locator('[data-testid="event-card"]').first().locator('[data-testid="book-now-btn"]').click();
+await bookFirstAvailableEvent(page);
 
-// - Locate the increment button with button:has-text("+") and click it twice
+// - Locate the increment button ...
 await page.getByRole('button', { name: '+' }).dblclick();
 
 // - Fill Full Name, Email (your email), Phone
