@@ -7,8 +7,8 @@ import { defineConfig, devices } from '@playwright/test';
 export default defineConfig({
   testDir: './tests',
   timeout: 40000,
-  workers: 8, // run tests in 8 parallel workers
-  retries: process.env.CI ? 1 : 0, // retry failed tests up to 2 times
+  workers: 2, // run tests in  parallel workers
+  retries: process.env.CI ? 1 : 0, // retry failed tests up to 1 time
   expect: { timeout: 40 * 1000 },
   reporter: 'html',
   forbidOnly: !!process.env.CI,   // fails CI if someone commits test.only

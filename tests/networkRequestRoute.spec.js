@@ -26,7 +26,7 @@ test('Purchase item', async ({browser})=>
 
  await page.locator("button:has-text('View')").first().click();
 
- await page.getByText('You are not authorize to view').isVisible();
+ await expect(page.getByText('You are not authorize to view')).toBeVisible();
 
 
 // another way to assert the text on the page

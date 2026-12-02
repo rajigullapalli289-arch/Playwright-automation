@@ -45,3 +45,18 @@ npx playwright show-trace path/to/trace.zip
 ```
 
 The tests cover UI forms and interactions, checkout, event booking/refunds, API calls, network routing, browser storage, fixtures, and Excel download/upload.
+
+## AI usage policy
+
+This repo uses AI coding assistants (Claude Code, Copilot, Gemini) to help write and maintain tests. Rules:
+
+- **Approved tools:** Claude Code, GitHub Copilot, Gemini. Use your own accounts, no shared credentials.
+- **No real data in prompts:** only synthetic test data. Never paste secrets, tokens, passwords, or real customer data into an AI tool.
+- **Human review is required:** every AI-assisted change goes through a pull request and is read and understood by the author. The PR template has an "AI-assisted" checkbox.
+- **Standards:** AI tools follow `CLAUDE.md` (locator order, no hard waits, no weakened assertions, repair rules).
+- **Permissions:** `.claude/settings.json` blocks Claude Code from reading `.env`, `state.json`, and auth state files.
+
+### Automated checks
+- `npm run lint` runs ESLint with `eslint-plugin-playwright` (missing awaits, hard waits, skipped or focused tests, bare `isVisible()` calls).
+- CI runs lint, a secret scan (gitleaks), and a dependency audit on every pull request.
+- Changed tests are repeated 5 times in CI to catch flaky tests before merge.

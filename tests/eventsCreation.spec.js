@@ -56,7 +56,7 @@ await page.locator("[href='/events']").first().click();
    await expect(page.locator('[data-testid="event-card"]').first()).toBeVisible();
 
 // - Assert the first card is visible (confirms page loaded)
-await page.locator('[data-testid="event-card"]').isVisible();
+await expect(page.locator('[data-testid="event-card')).toBeVisible();
 
 // - From all cards, filter for the one that contains your event title text
 // expect(allEvents.includes(eventTitle)).toBeTruthy();
@@ -102,7 +102,7 @@ await page.locator('.confirm-booking-btn').click();
 
 // - Locate the booking reference element (locate by CSS class .booking-ref, take .first())
 // - Assert it is visible
-await page.locator('.booking-ref').first().isVisible();
+await expect(page.locator('.booking-ref').first()).toBeVisible();
 
 // - Read its inner text, trim it — store as bookingRef
 const bookingRef = await page.locator('.booking-ref').textContent();
