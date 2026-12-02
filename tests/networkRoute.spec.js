@@ -54,5 +54,5 @@ test("Network Interception", async ({ page }) => {
 //   waits until that response arrives before the test continues.
   await ordersResponse;
 
-  expect (await page.locator(".mt-4")).toHaveText('You have No Orders to show at this time. Please Visit Back Us');
+  await expect (page.locator(".mt-4")).toHaveText('You have No Orders to show at this time. Please Visit Back Us');
 });

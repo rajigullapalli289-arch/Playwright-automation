@@ -9,6 +9,9 @@ node_modules/
 /playwright/.cache/
 /playwright/.auth/
 
+# extra config file
+playwright.config1.js
+
 # Local secrets
 .env
 
@@ -21,3 +24,5 @@ node_modules/
 #local files
 Notes/
 javascript assignments/
+cucumber-report.html
+.claude/settings.local.json

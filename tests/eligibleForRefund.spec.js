@@ -1,7 +1,8 @@
 const { test, expect } = require("@playwright/test");
 const creds = require('../utils/env');
 
-export async function loginAndGoToBooking(page,emailid,passwrd)
+
+async function loginAndGoToBooking(page,emailid,passwrd)
 {
   await page.goto("https://eventhub.rahulshettyacademy.com");
   await page.getByLabel("Email").fill(emailid);
@@ -9,11 +10,11 @@ export async function loginAndGoToBooking(page,emailid,passwrd)
 
   await page.locator("#login-btn").click();
   await page.locator("[href*=bookings]").first().waitFor();
-  const elementVisible =  await page.getByText('Browse Events →').isVisible();
-  expect(elementVisible).toBeTruthy();
+  const elementVisible =  page.getByText('Browse Events →');
+  await expect(elementVisible).toBeVisible();
 };
 
-test(" @regression Single ticket booking is eligible for refund", async ({ browser }) => {
+test("@regression Single ticket booking is eligible for refund", async ({ browser }) => {
 
 const context =  await browser.newContext();
 const page = await context.newPage(); 
@@ -176,4 +177,6 @@ await expect(refundResult).toContainText('Not eligible');
 await expect(refundResult).toContainText('Group bookings (3 tickets) are non-refundable.');
 
 });
+
+module.exports = { loginAndGoToBooking };
 

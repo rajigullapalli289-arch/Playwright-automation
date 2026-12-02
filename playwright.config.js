@@ -8,10 +8,11 @@ export default defineConfig({
   testDir: './tests',
   timeout: 40000,
   workers: 8, // run tests in 8 parallel workers
-  retries: 2, // retry failed tests up to 2 times
+  retries: process.env.CI ? 1 : 0, // retry failed tests up to 2 times
   expect: { timeout: 40 * 1000 },
   reporter: 'html',
-
+  forbidOnly: !!process.env.CI,   // fails CI if someone commits test.only
+  fullyParallel: true,
   projects: [
     {
       name: 'chromium',
@@ -35,7 +36,17 @@ export default defineConfig({
         screenshot: 'on',
         trace: 'retain-on-failure',
       },
-    },
+    }
+    // ,
+    //    {
+    //   name: 'firefox',
+    //   use: {
+    //     headless: true,
+    //     browserName: 'firefox',
+    //     screenshot: 'on',
+    //     trace: 'retain-on-failure',
+    //   },
+    // }
 
   ],
 });

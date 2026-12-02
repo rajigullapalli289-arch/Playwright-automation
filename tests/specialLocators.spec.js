@@ -1,6 +1,6 @@
 const {test} = require('@playwright/test');
 
-test('Test with special locators', async({page})=>
+test('with special locators', async({page})=>
 {
   await page.goto("https://rahulshettyacademy.com/angularpractice/");
     await page.getByLabel("Check me out if you Love IceCreams!").click();

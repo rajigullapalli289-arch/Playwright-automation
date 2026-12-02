@@ -1,8 +1,25 @@
 name: Playwright Tests
 on:
   push:
+    branches: [main]
   pull_request:
 jobs:
+  quality:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: lts/*
+      - run: npm ci
+      - name: Lint
+        run: npm run lint
+      - name: Secret scan
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
   test:
     timeout-minutes: 60
     runs-on: ubuntu-latest
@@ -46,3 +63,22 @@ jobs:
       run: npx playwright install --with-deps chromium
     - name: Run Cucumber tests
       run: npm run cucumber
+
+  flaky-check:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    env:
+      APP_EMAIL: ${{ secrets.APP_EMAIL }}
+      CLIENT_PASSWORD: ${{ secrets.CLIENT_PASSWORD }}
+      EVENTHUB_PASSWORD: ${{ secrets.EVENTHUB_PASSWORD }}
+    steps:
+    - uses: actions/checkout@v4
+      with:
+        fetch-depth: 0
+    - uses: actions/setup-node@v4
+      with:
+        node-version: lts/*
+    - run: npm ci
+    - run: npx playwright install --with-deps chromium
+    - name: Repeat changed tests
+      run: npx playwright test --project=chromium --only-changed=origin/${{ github.base_ref }} --repeat-each=5 --retries=0

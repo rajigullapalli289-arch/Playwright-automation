@@ -18,7 +18,7 @@ test.describe("More Validations", () => {
 
     // mouse hover
     await page.locator("#mousehover").hover();
-    await page.getByRole("link", { name: "Reload" });
+   await page.getByRole("link", { name: "Reload" }).click();
   });
 
   test("Back And Forth On the browser", async ({ page }) => {

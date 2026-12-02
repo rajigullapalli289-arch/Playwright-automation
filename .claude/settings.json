@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(./.env)",
+      "Read(./state.json)",
+      "Read(./playwright/.auth/**)"
+    ],
+    "ask": [
+      "Bash(git push:*)",
+      "Bash(npm install:*)",
+      "Bash(curl:*)"
+    ],
+    "allow": [
+      "Bash(npx playwright test:*)",
+      "Bash(npm run lint)"
+    ]
+  }
+}

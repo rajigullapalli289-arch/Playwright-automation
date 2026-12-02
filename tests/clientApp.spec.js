@@ -13,14 +13,14 @@ test('Purchase item', async ({browser})=>
 
     await page.locator('#login').click();
 
-    await page.waitForLoadState('networkidle');
+   await expect(page.locator('.card-body').first()).toBeVisible();
 
     // add product to cart 
     // const productList = await page.locator('.card-body').first().textContent();
     // const allProducts = await page.locator('.card-body b').allTextContents();
     // console.log(allProducts);
 
-    const allProducts = await page.locator('.card-body')
+    const allProducts = page.locator('.card-body')
     const productCount = await allProducts.count();
     const productName = 'iphone 13 pro'
     
@@ -33,8 +33,8 @@ test('Purchase item', async ({browser})=>
 
     await page.locator("[routerlink*='cart']").click();
     await page.locator('div li').first().waitFor();
-    const productThere = await page.locator("h3:has-text('iphone 13 pro')").isVisible();
-    expect(productThere).toBeTruthy();
+    const productThere = page.locator("h3:has-text('iphone 13 pro')");
+    await expect(productThere).toBeVisible();
 
     //checkout 
 
@@ -59,7 +59,7 @@ test('Purchase item', async ({browser})=>
   await page.locator('.field:has-text("Name on Card") input').fill('XYZ');
 
    //verify email is correct
-   expect(await page.locator('.user__name [type="text"]').first()).toHaveText(email)
+   await expect(page.locator('.user__name [type="text"]').first()).toHaveText(email)
 
 
     //selecting country from the suggestive dropdown
@@ -81,7 +81,7 @@ test('Purchase item', async ({browser})=>
 
    //Confirm the order placement and extract order id 
 
-   expect(await page.locator('.hero-primary')).toHaveText(' Thankyou for the order. ');
+   await expect(page.locator('.hero-primary')).toHaveText(' Thankyou for the order. ');
 
    const orderId = await page.locator('label.ng-star-inserted').textContent();
 //    console.log(orderId);
@@ -94,7 +94,7 @@ test('Purchase item', async ({browser})=>
  await page.locator("button[routerlink*='myorders']").click();
  await page.locator('tbody').waitFor();
 
- const rows = await page.locator('tbody tr');
+ const rows = page.locator('tbody tr');
 
  //below function can be performed both ways with For loop and or using the has text locator 
 

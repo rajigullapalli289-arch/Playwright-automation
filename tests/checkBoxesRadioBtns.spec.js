@@ -10,11 +10,11 @@ test('CheckBoxes and Radio buttons', async ({browser})=>
   // selecting radio buttons
 await page.locator('.radiotextsty').last().click();
 await page.locator('#okayBtn').click();
-expect(page.locator('.radiotextsty').last().isChecked());
+await expect(page.locator('.radiotextsty').last()).toBeChecked();
 
 // selecting checkbox 
 await page.locator('#terms').click();
-expect(page.locator('#terms').isChecked()).toBeTruthy();
+await expect(page.locator('#terms')).toBeChecked();
 
 })
 
@@ -23,7 +23,6 @@ test('Child Window', async({browser})=>
     const context =  await browser.newContext();
     const page = await context.newPage(); 
     const userName = page.locator('#username');
-    const passWrd = page.locator("#password");
     await page.goto('https://rahulshettyacademy.com/loginpagePractise/');
 
     //   await page.locator('.blinkingText').first().to

@@ -28,7 +28,8 @@ exports.customtest = base.test.extend(
             await context.close();
         }
     },
-   createOrder : async({},use)=> 
+  // eslint-disable-next-line no-empty-pattern
+createOrder : async ({}, use) =>
    {
     const apiContext = await request.newContext();
     const apiUtil = new apiUtils(apiContext, loginPayload);

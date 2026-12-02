@@ -1,5 +1,5 @@
 const creds = require('../utils/env');
-const {test,expect} = require("@playwright/test")
+const {test, expect} = require("@playwright/test")
 
 test('Purchase item', async ({browser})=> 
 {
@@ -13,7 +13,7 @@ test('Purchase item', async ({browser})=>
 
     await page.locator('#login').click();
 
-    await page.waitForLoadState('networkidle');
+    await expect(page.locator('.card-body').first()).toBeVisible();
 
     //   clicks the Orders button
   await page.locator("button[routerlink*='myorders']").click();
