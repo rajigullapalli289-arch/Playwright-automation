@@ -1,5 +1,5 @@
 // const { Given, When, Then, After, setDefaultTimeout } = require('@cucumber/cucumber');
-const { Given, When, Then, After } = require('@cucumber/cucumber');
+const { Given, When, Then} = require('@cucumber/cucumber');
 const { expect } = require('@playwright/test');
 // const { poManager } = require('../../pageObjects/poManager');
 const creds = require('../../utils/env');

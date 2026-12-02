@@ -7,7 +7,7 @@ test('First Test', async ({browser})=>
   const userName = page.locator('#user-name');
   const passWrd = page.locator("[type='password']");
   const loginBtn = page.locator('#login-button');
-  const inventoryList = page.locator('.inventory_item_name')
+  // const inventoryList = page.locator('.inventory_item_name')
 
   await page.goto('https://www.saucedemo.com');
     console.log (await page.title());
@@ -34,7 +34,9 @@ test('First Test', async ({browser})=>
 
 });
 
-test.skip('First Test - w/o Browser COntext', async ({page})=>
+// this test is a sample test to demonstrate the use of test.fixme and 
+// also shows how to use the page fixture without creating a new browser context
+test.fixme('First Test - w/o Browser COntext', async ({page})=>
 {
   await page.goto('https://www.google.com');
   console.log (await page.title());

@@ -25,15 +25,15 @@ test('Event Creation', async ({browser})=>
 
   await page.locator('#login-btn').click();
   await page.locator('[href*=bookings]').first().waitFor();
-  const elementVisible =  await page.getByText('Browse Events →').isVisible();
-   expect(elementVisible).toBeTruthy();
+  const elementVisible =  page.getByText('Browse Events →');
+   await expect(elementVisible).toBeVisible();
 
 
 //    Step 2 — Create a new event
 await page.locator("[href='/admin/events']").first().click();
 await page.locator('#event-title-input').fill(eventTitle);
 await page.locator('#admin-event-form textarea').fill(eventDescription);
-const category = await page.locator('#category');
+const category = page.locator('#category');
 await category.selectOption('Sports');
 await page.getByLabel('City').fill('Atlanta');
 await page.locator('#venue').fill('Test Venue , 2344 madison square');
@@ -51,7 +51,9 @@ await expect(page.getByText('Event created!')).toBeVisible();
 await page.locator("[href='/events']").first().click();
 
 // - Get all event cards (locate by data-testid="event-card")
-const allEvents = await page.locator('[data-testid="event-card"]').allTextContents();
+// const allEvents = await page.locator('[data-testid="event-card"]').allTextContents();
+// - Assert the first card is visible (confirms page loaded)
+   await expect(page.locator('[data-testid="event-card"]').first()).toBeVisible();
 
 // - Assert the first card is visible (confirms page loaded)
 await page.locator('[data-testid="event-card"]').isVisible();

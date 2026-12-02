@@ -15,19 +15,19 @@ test.beforeAll(async({browser})=> {
 
     await page.locator('#login').click();
 
-    await page.waitForLoadState('networkidle');
+   await expect(page.locator('.card-body').first()).toBeVisible();
     await context.storageState({path:'state.json'});
     webContext = await browser.newContext({storageState: 'state.json'});
 
 })
 
-test('Use storage token ', async()=> {
+test('Use storage token', async()=> {
 
     const page = await webContext.newPage();
 
      await page.goto('https://rahulshettyacademy.com/client');
 
-    const allProducts = await page.locator('.card-body')
+    const allProducts = page.locator('.card-body')
     const productCount = await allProducts.count();
     const productName = 'ZARA COAT 3'
     
@@ -40,8 +40,8 @@ test('Use storage token ', async()=> {
 
     await page.locator("[routerlink*='cart']").click();
     await page.locator('div li').first().waitFor();
-    const productThere = await page.locator("h3:has-text('ZARA COAT 3')").isVisible();
-    expect(productThere).toBeTruthy();
+    const productThere = page.locator("h3:has-text('ZARA COAT 3')");
+    await expect(productThere).toBeVisible();
 });
 
 test('Second test with storage token', async()=> {
