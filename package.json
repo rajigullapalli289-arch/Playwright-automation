@@ -8,7 +8,6 @@
     "test": "playwright test",
     "regression": "playwright test --grep @regression",
     "smoke": "playwright test --grep @smoke",
-    // "firefox": "playwright test --project=firefox --config=playwright.config1.js",
     "cucumber": "cucumber-js",
     "cucumberWTags": "npx cucumber-js --tags '@errorValidationsMultiple' --exit",
     "cucumberReport": "npx cucumber-js features  --exit --format html:cucumber-report.html",
