@@ -27,7 +27,6 @@ test('First Test', async ({browser})=>
     // await page.waitForLoadState('networkidle');
 
     await page.locator('.inventory_list a').first().waitFor();
-    await page.waitForTimeout(1000);
 
     const listValues = await page.locator('.inventory_list a').allTextContents();
     console.log(listValues);
