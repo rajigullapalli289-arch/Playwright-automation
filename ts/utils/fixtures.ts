@@ -1,5 +1,4 @@
 import { test as base } from '@playwright/test';
-import { customtest as test } from '../utils/testDataFixture';
 import type { Page } from '@playwright/test';
 import { ApiUtils } from './apiUtils';
 import type { LoginPayload, OrderPayload } from './apiUtils';
@@ -23,7 +22,7 @@ type Fixtures = {
   createOrder: { token: string; orderId: string };
 };
 
-export const customtest = test.extend<Fixtures>({
+export const customtest = base.extend<Fixtures>({
   authenticatedPage: async ({ page }, use) => {
     await page.goto('https://rahulshettyacademy.com/client');
     await page.locator('#userEmail').fill(creds.email);
