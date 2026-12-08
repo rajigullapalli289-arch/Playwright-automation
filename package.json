@@ -5,6 +5,8 @@
   "main": "index.js",
   "scripts": {
     "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test:ts": "playwright test -c ts",
     "test": "playwright test",
     "regression": "playwright test --grep @regression",
     "smoke": "playwright test --grep @smoke",
@@ -12,6 +14,9 @@
     "cucumberWTags": "npx cucumber-js --tags '@errorValidationsMultiple' --exit",
     "cucumberReport": "npx cucumber-js features  --exit --format html:cucumber-report.html",
     "cucumberRetry": "npx cucumber-js --retry 2 --exit"
+  },
+  "overrides": {
+    "unzipper": "^0.12.5"
   },
   "keywords": [],
   "author": "",
@@ -25,10 +30,13 @@
     "allure-playwright": "^3.14.0",
     "eslint": "^10.16.0",
     "eslint-plugin-playwright": "^2.12.2",
-    "exceljs": "^3.4.0",
-    "globals": "^17.15.0"
+    "exceljs": "^4.4.0",
+    "globals": "^17.15.0",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.75.0"
   },
   "dependencies": {
-    "dotenv": "^18.0.9"
+    "dotenv": "^18.0.9",
+    "playwright": "^1.65.2"
   }
 }
