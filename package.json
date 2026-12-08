@@ -15,6 +15,9 @@
     "cucumberReport": "npx cucumber-js features  --exit --format html:cucumber-report.html",
     "cucumberRetry": "npx cucumber-js --retry 2 --exit"
   },
+  "overrides": {
+    "unzipper": "^0.12.5"
+  },
   "keywords": [],
   "author": "",
   "license": "ISC",
@@ -33,6 +36,7 @@
     "typescript-eslint": "^8.75.0"
   },
   "dependencies": {
-    "dotenv": "^18.0.9"
+    "dotenv": "^18.0.9",
+    "playwright": "^1.65.2"
   }
 }
