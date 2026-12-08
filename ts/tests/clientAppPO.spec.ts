@@ -1,6 +1,7 @@
 import { test } from "@playwright/test";
 import { creds } from '../utils/env';
 import { poManager } from '../pageObjects/poManager';
+import { expect } from "@playwright/test";
 
 test('Purchase item within typescript', async ({page})=> 
 {
@@ -30,8 +31,8 @@ test('Purchase item within typescript', async ({page})=>
     await payment.verifyEmail(email);
     await payment.submitOrder();
 
-    const orderConfirmation = po.getOrderConfirmationPage();
-    await orderConfirmation.verifyOrderConfirmation();
+    // const orderConfirmation = po.getOrderConfirmationPage();
+    await expect(page.getByText('Thankyou for the order.')).toBeVisible();
     const orderId = await po.getOrderId();
 
     const ordersPageInstance = po.getOrdersPage();
@@ -40,7 +41,3 @@ test('Purchase item within typescript', async ({page})=>
 
     await ordersPageInstance.verifyOrderDetails(orderId);
 });
-function waitForPageLoad() {
-    throw new Error("Function not implemented.");
-}
-
