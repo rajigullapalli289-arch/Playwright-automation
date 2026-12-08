@@ -10,7 +10,7 @@ import { automationPracticePage } from './automationPracticePage';
 
 
 export class poManager {
-    private readonly page: Page;
+    // private readonly page: Page;
     private readonly loginPage: LoginPage;
     private readonly dashboardPage: dashboardPage;
     private readonly navigateButtons: navigateButtons;
@@ -21,7 +21,7 @@ export class poManager {
     private readonly automationPracticePage: automationPracticePage;
 
     constructor(page: Page) {
-        this.page = page;
+        // this.page = page;
         this.loginPage = new LoginPage(page);
         this.dashboardPage = new dashboardPage(page);
         this.navigateButtons = new navigateButtons(page);
