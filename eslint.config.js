@@ -63,6 +63,15 @@ module.exports = [
     },
   },
   {
+    settings: {
+      playwright: {
+        globalAliases: {
+          test: ['customtest'],
+        },
+      },
+    },
+  },
+  {
     ...playwright.configs['flat/recommended'],
     files: ['ts/tests/**/*.ts'],
     rules: {
